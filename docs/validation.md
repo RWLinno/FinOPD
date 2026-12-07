@@ -3,7 +3,7 @@
 This is an engineering release, not a newly claimed paper result.
 
 - Local Python 3.12 dependency lock recorded in `requirements.lock.txt`.
-- 31 tests passed: deterministic rules, API contracts, streaming, concurrency,
+- 31 tests passed on both the local Mac and isolated Isaac runtime: deterministic rules, API contracts, streaming, concurrency,
   time cutoffs, mature-only memory, closed-session calendar handling, private
   factor redaction, forecast cutoff invariance, authentication, execution delay,
   entry and terminal-exit costs, and initial-loss drawdown.
@@ -11,7 +11,8 @@ This is an engineering release, not a newly claimed paper result.
   All six CR/SR/MDD values matched the local run within 1e-9; the raw data SHA-256
   also matched. The local lock uses pandas 3.1.2.
 - All six US symbols produced real-data briefs for the completed 2026-12-04
-  session. No news feed was supplied; that evidence remains explicitly absent.
+  session; all six also completed model-assisted analysis without fallback warnings.
+  No news feed was supplied; that evidence remains explicitly absent.
 - A Qwen3.5-9B + rank-16 candidate adapter ran on an Isaac L20 GPU.
   JPM live analysis completed with two model-backed analyst messages and no fallback
   warnings. Adapter SHA-256: `745c30a905fd6a4263e0d3bb59baa3f8015d8a3375e988d1e6e329f5ce1ccaec`.

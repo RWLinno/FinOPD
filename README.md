@@ -12,6 +12,8 @@ the paper's reported FinOPD results. No brokerage orders are placed.
 ## Run
 
 ```bash
+git clone --branch main https://github.com/RWLinno/FinOPD.git
+cd FinOPD
 python3.12 -m venv .venv
 .venv/bin/pip install -r requirements.lock.txt
 .venv/bin/pip install -e . --no-deps
@@ -37,6 +39,8 @@ are validated.
 
 With a working model endpoint, set `FINOPD_DAILY_MODE=live` for the worker.
 Failed model calls remain visible as basic reports and retry after 15 minutes.
+Keep the worker, market-data connection and model endpoint running for daily delivery;
+the static hosted preview does not run background jobs or connect to a local GPU.
 
 ## Models and private factors
 
