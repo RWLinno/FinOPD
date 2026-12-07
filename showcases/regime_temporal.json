@@ -1,0 +1,25 @@
+{
+  "id": "regime-and-temporal-robustness",
+  "title": "Temporal robustness and regime-conditioned Sharpe",
+  "kind": "aggregate",
+  "summary": "Extended-window suite (2025-01 to 2026-05): FinOPD ranks 1/13 on SR and Calmar over the full window; in normal and calm regimes it takes zero exposure by design, so Sharpe is undefined (N/A).",
+  "sources": [
+    {"ref": "Table tab:regime (Panels A and B)", "file": "camera_ready/source/tables/regime_results.tex"}
+  ],
+  "paper_caveat": "N/A means Sharpe is undefined, not 0: FinOPD abstains (Edge-Gated Abstention) in normal and calm regimes.",
+  "tables": [
+    {"title": "Panel A: Temporal robustness",
+     "columns": ["Window", "SR", "Rank SR", "Calmar", "Rank Cal"],
+     "rows": [["Full (2025-01 to 2026-05)", 1.41, "1/13", 3.30, "1/13"],
+              ["2025 H1 (choppy)", 0.84, "4/13", 1.52, "5/13"],
+              ["2025 H2 (trending)", 2.14, "2/13", 5.81, "2/13"],
+              ["2026 H1 (volatile)", 1.06, "3/13", 2.18, "3/13"]]},
+    {"title": "Panel B: Regime-conditioned Sharpe",
+     "columns": ["Method", "Trending", "Volatile", "Normal", "Calm"],
+     "rows": [["Buy & Hold", 0.01, 1.15, -0.01, 0.22],
+              ["FinCon", 2.35, -1.09, -1.04, 0.40],
+              ["AlphaAgent", 1.88, 0.42, 0.31, -0.65],
+              ["DRL-PPO", 1.52, -0.35, 0.60, -1.72],
+              ["FinOPD", 3.15, "1.15 (ties Buy & Hold)", "N/A", "N/A"]]}
+  ]
+}

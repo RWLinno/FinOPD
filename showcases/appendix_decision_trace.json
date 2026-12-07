@@ -1,0 +1,39 @@
+{
+  "id": "appendix-decision-trace",
+  "title": "Illustrative decision trace (one anonymized asset-day)",
+  "kind": "decision_trace",
+  "summary": "ChartAnalyst bearish (0.80), PatternReasoner neutral (0.42), EventAnalyst neutral (0.10), RiskController moderate/proceed; DecisionPM score -0.384, risk-adjusted -0.307, SELL with 12.6% exposure; chart-factor disagreement recorded.",
+  "sources": [
+    {"ref": "Appendix, subsection 'Illustrative Decision Trace' (label sec:case_study)",
+     "file": "camera_ready/source/sections/appendix.tex"}
+  ],
+  "paper_caveat": "The example illustrates typed arbitration and risk-scaled sizing; it is explanatory rather than a claim of representativeness.",
+  "trace": {
+    "asset": "anonymized",
+    "date": "held-out test window (exact date not reported)",
+    "agents": [
+      {"agent": "ChartAnalyst", "layer": "analyst", "stance": "bearish", "confidence": 0.80,
+       "summary": "Reported bearish geometry with confidence 0.80."},
+      {"agent": "PatternReasoner", "layer": "analyst", "stance": "neutral", "confidence": 0.42,
+       "summary": "Neutral at 0.42."},
+      {"agent": "EventAnalyst", "layer": "analyst", "stance": "neutral", "confidence": 0.10,
+       "summary": "Supplied no strong event signal (neutral, 0.10)."},
+      {"agent": "RiskController", "layer": "risk", "stance": null, "confidence": null,
+       "summary": "Judged risk moderate and allowed the proposal to proceed.",
+       "details": {"risk_level": "moderate", "recommendation": "proceed"}},
+      {"agent": "DecisionPM", "layer": "manager", "stance": "bearish", "confidence": null,
+       "summary": "Combined the messages into a score of -0.384 and a risk-adjusted score of -0.307, crossing the sell-side threshold and assigning 12.6% exposure. Gated Shared Memory marked a chart-factor disagreement; the manager preserved the higher-confidence chart evidence while recording the conflict."}
+    ],
+    "score": -0.384,
+    "risk_adjusted_score": -0.307,
+    "action": "sell",
+    "exposure_pct": 0.126,
+    "disagreements": ["chart-factor disagreement (marked by Gated Shared Memory)"]
+  },
+  "studio_notes": [
+    "risk_multiplier = -0.307 / -0.384 = 0.80 (derived, matches the engine's 'moderate' multiplier).",
+    "Regime is not reported. Under the paper's EGA thresholds, -0.307 crosses -0.25 (trending/volatile) but not -0.70 (normal/calm); the Studio shows the regime as not_reported rather than guessing."
+  ],
+  "not_reported": ["ticker", "date", "regime", "factor values", "memory hits", "debate transcript",
+                   "conviction", "final confidence", "stop-loss / take-profit"]
+}

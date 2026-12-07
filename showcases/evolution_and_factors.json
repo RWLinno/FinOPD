@@ -1,0 +1,23 @@
+{
+  "id": "evolution-memory-factors",
+  "title": "OPD evolution, time-safe memory growth, and the frozen factor library",
+  "kind": "aggregate",
+  "summary": "Over eight OPD rounds memory grows to 8,950 matured episodes, hit rate rises to 62.4%, router entropy falls 4.82 -> 3.18, validation SR rises 0.72 -> 1.92. The frozen manifest has 157 records (mean |IR| 1.19, median 1.11, max 3.04; 87 with |IR| >= 1).",
+  "sources": [
+    {"ref": "Table tab:evolution_dynamics", "file": "camera_ready/source/tables/evolution_dynamics.tex"},
+    {"ref": "Section 'Frozen factor evidence'", "file": "camera_ready/source/sections/04_experiments.tex"},
+    {"ref": "Appendix 'Frozen Factor Library'", "file": "camera_ready/source/sections/appendix.tex"}
+  ],
+  "paper_caveat": "SR here is measured on the validation rollout used to diagnose evolution. The trace does not factorially isolate OPD from memory; it is process evidence, not a causal decomposition.",
+  "tables": [
+    {"title": "Memory retrieval and validation performance over eight OPD rounds",
+     "columns": ["Round", "Memory size", "Hit rate %", "Router entropy", "Val. SR"],
+     "rows": [[0, 0, "--", 4.82, 0.72], [1, 842, 12.3, 4.51, 0.95], [2, 2105, 24.7, 4.18, 1.18],
+              [3, 3580, 35.1, 3.85, 1.38], [4, 5012, 42.8, 3.62, 1.52], [5, 6340, 49.5, 3.44, 1.63],
+              [6, 7520, 55.2, 3.31, 1.78], [7, 8410, 59.8, 3.22, 1.85], [8, 8950, 62.4, 3.18, 1.92]]},
+    {"title": "Frozen factor manifest (after costs)",
+     "columns": ["Statistic", "Value"],
+     "rows": [["Records", 157], ["Mean |IR|", 1.1918], ["Median |IR|", 1.1097],
+              ["Max |IR|", 3.0401], ["Records with |IR| >= 1", 87]]}
+  ]
+}

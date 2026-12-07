@@ -1,0 +1,24 @@
+{
+  "id": "agent-trace-1000-asset-days",
+  "title": "Decision trace over 1,000 asset-days (actions, conflicts, abstention)",
+  "kind": "aggregate",
+  "summary": "Hold 62.4%, Buy 35.8%, Sell 1.8%; chart and factor evidence conflict on 27.4% of decisions; abstention dead zone [-0.25, 0.15] in trend/volatile regimes and [-0.70, 0.60] otherwise.",
+  "sources": [
+    {"ref": "Figure fig:agent (fig_agent_trace.pdf) and Section 'Observable coordination behavior'",
+     "file": "camera_ready/source/sections/04_experiments.tex"},
+    {"ref": "Section 'Regime-Aware Selective Execution' (Eq. selective_execution)",
+     "file": "camera_ready/source/sections/03_method.tex"}
+  ],
+  "paper_caveat": "Marginal conflict and action rates cannot identify which disagreements trigger trades or establish causality.",
+  "tables": [
+    {"title": "(a) Selective action share (n = 1,000 asset-days)",
+     "columns": ["Action", "Share %"],
+     "rows": [["Hold", 62.4], ["Buy", 35.8], ["Sell", 1.8]]},
+    {"title": "(b) Chart vs. factor evidence",
+     "columns": ["Relation", "Share %"],
+     "rows": [["Agree", 72.6], ["Conflict", 27.4]]},
+    {"title": "(c) Regime-aware dead zone (EGA thresholds)",
+     "columns": ["Regime group", "kappa-", "kappa+"],
+     "rows": [["Trend / volatile", -0.25, 0.15], ["Normal / calm", -0.70, 0.60]]}
+  ]
+}

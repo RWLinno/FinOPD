@@ -1,0 +1,27 @@
+{
+  "id": "counterfactual-and-ablation",
+  "title": "Where the measured edge resides: counterfactuals and ablation",
+  "kind": "aggregate",
+  "summary": "Removing adaptive turnover (SR -0.17) and the trend-break guard (SR -0.21) cause the largest losses; zeroing the factor channel changes SR by only -0.03.",
+  "sources": [
+    {"ref": "Table tab:counterfactual", "file": "camera_ready/source/tables/counterfactual.tex"},
+    {"ref": "Table tab:ablation", "file": "camera_ready/source/tables/ablation.tex"}
+  ],
+  "paper_caveat": "Full-year diagnostic window. The hindsight teacher is a privileged diagnostic policy, not a deployable upper bound.",
+  "tables": [
+    {"title": "Counterfactual signal-source analysis",
+     "columns": ["Perturbation", "SR", "Delta SR", "MDD %", "CR %"],
+     "rows": [["Intact (full system)", 1.92, 0.00, 14.2, 53.4],
+              ["Factor signal -> 0", 1.89, -0.03, 14.2, 51.8],
+              ["Adaptive turnover removed (daily)", 1.75, -0.17, 16.1, 45.5],
+              ["Trend-break guard removed", 1.71, -0.21, 17.3, 47.0]]},
+    {"title": "Component ablation",
+     "columns": ["ID", "Configuration", "SR", "Delta SR", "MDD %", "Calmar", "Trades"],
+     "rows": [["A1", "Full FinOPD", 1.92, 0.00, 14.2, 3.76, 2.0],
+              ["--", "Hindsight teacher (privileged diagnostic)", 2.96, 1.04, 10.1, 9.88, "--"],
+              ["A7", "w/o Trend-break guard", 1.71, -0.21, 17.3, 2.56, 2.2],
+              ["A9", "w/o Adaptive turnover (daily)", 1.75, -0.17, 16.1, 2.83, 8.5],
+              ["A2", "w/o Factor signals", 1.89, -0.03, 14.2, 3.65, 2.2],
+              ["A4", "w/o RASW (fixed weights)", 1.92, 0.00, 14.2, 3.76, 2.0]]}
+  ]
+}

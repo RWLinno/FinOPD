@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "finopd": {
+      "command": "/absolute/path/to/FinOPD/.venv/bin/python",
+      "args": ["-m", "finopd_studio.mcp_server"],
+      "env": {"FINOPD_STATE_DIR": "/absolute/path/to/FinOPD/runtime"}
+    }
+  }
+}

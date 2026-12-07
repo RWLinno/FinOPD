@@ -1,0 +1,6 @@
+{"name":"momentum_20","expr":"$close / DELAY($close, 20) - 1","Information_Ratio_with_cost":1.0}
+{"name":"momentum_60","expr":"$close / DELAY($close, 60) - 1","Information_Ratio_with_cost":1.0}
+{"name":"trend_20","expr":"$close / TS_MEAN($close, 20) - 1","Information_Ratio_with_cost":1.0}
+{"name":"trend_50","expr":"$close / TS_MEAN($close, 50) - 1","Information_Ratio_with_cost":1.0}
+{"name":"reversal_5","expr":"DELAY($close, 5) / $close - 1","Information_Ratio_with_cost":1.0}
+{"name":"range_position","expr":"($close - TS_MIN($low, 20)) / (TS_MAX($high, 20) - TS_MIN($low, 20) + 0.000001)","Information_Ratio_with_cost":1.0}

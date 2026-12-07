@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "FinOPD: On-Policy Distillation for Self-Evolving Financial Multi-Agent Systems"
+type: software
+license: MIT
+authors:
+  - family-names: Ruan
+    given-names: Weilin
+  - family-names: Peng
+    given-names: Yiyao
+  - family-names: Zhou
+    given-names: Ziyu
+  - family-names: Lai
+    given-names: Songning
+  - family-names: Liu
+    given-names: Fan
+  - family-names: Liang
+    given-names: Yuxuan
+  - family-names: Cheng
+    given-names: James
+preferred-citation:
+  type: conference-paper
+  title: "FinOPD: On-Policy Distillation for Self-Evolving Financial Multi-Agent Systems"
+  authors:
+    - family-names: Ruan
+      given-names: Weilin
+    - family-names: Peng
+      given-names: Yiyao
+    - family-names: Zhou
+      given-names: Ziyu
+    - family-names: Lai
+      given-names: Songning
+    - family-names: Liu
+      given-names: Fan
+    - family-names: Liang
+      given-names: Yuxuan
+    - family-names: Cheng
+      given-names: James
+  collection-title: "Proceedings of the 33rd ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD '27)"
+  conference:
+    name: "KDD 2027"
+    city: "San Jose, CA"
+    country: US
+  year: 2027
+  notes: "AI4Sciences Track. DOI to be added after ACM assignment."
