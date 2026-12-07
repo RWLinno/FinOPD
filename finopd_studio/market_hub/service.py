@@ -78,7 +78,7 @@ class MarketService:
                     elif key=='news':detail[key]=[{k:r.get(k) for k in ['id','headline','source','url','datetime','summary']} for r in d[:20]]
                     elif key=='insiders':detail[key]=d.get('data',[])[:30]
                     else:detail[key]=d[:8] if isinstance(d,list) else d
-                    evidence(eid,'Finnhub',key,result['fetched_at'],'https://finnhub.io/docs/api'+path)
+                    evidence(eid,'Finnhub',key,detail['quote']['as_of'] if key=='quote' else result['fetched_at'],'https://finnhub.io/docs/api'+path)
                 except RateLimited:raise
                 except DataUnavailable as exc:detail['coverage'][key]={'status':'unavailable','reason':str(exc)}
             detail['headline_statistics']=headline_statistics(detail.get('news',[]))

@@ -25,4 +25,5 @@ assert.equal((await (await api('/v1/market/jobs/'+job.id)).json()).status,'cance
 assert.equal((await api('/v1/market/jobs',{action:'research',symbol:'../../etc'})).status,422);
 await api('/v1/market/watchlist',{symbols:['AAPL','SPY']});assert.equal((await (await api('/v1/market/watchlist')).json()).symbols.length,2);
 const rpc=await context.mcp(new Request(base+'/mcp',{method:'POST',body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'read_stock_evidence',arguments:{symbol:'AAPL'}}})}),env);const content=(await rpc.json()).result.content[0].text;assert.equal(JSON.parse(content).quote.price,123);
+const crossOrigin=await context.market(new Request(base+'/v1/market/jobs',{method:'POST',headers:{'Content-Type':'application/json',Origin:'https://another-origin.test'},body:JSON.stringify({action:'research',symbol:'AAPL'})}),env);assert.equal(crossOrigin.status,403);
 console.log(JSON.stringify({checks:14,result:'passed',covers:['D1 migrations','search escaping','provider-secret auth','quote routing','durable jobs','cancellation race','watchlist','MCP evidence']}));

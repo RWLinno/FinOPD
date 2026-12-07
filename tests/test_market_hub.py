@@ -95,3 +95,10 @@ def test_model_reports_withhold_unknown_sources(monkeypatch):
     assert all(s['status']=='unverified' for s in report['sections'])
     assert report['usage']['prompt_tokens']==50
     assert 'peTTM' not in seen[1]['messages'][1]['content']
+
+def test_semantic_gate_does_not_upgrade_empirical_evidence():
+    from finopd_studio.market_hub.research import semantic_issues
+    assert semantic_issues('The forecast has a 90% confidence interval [M1].')
+    assert semantic_issues('模型输出统计显著性。')
+    assert not semantic_issues('这不是置信区间，且没有统计显著性检验。')
+    assert not semantic_issues('An empirical range is not a confidence interval; no statistical significance was tested.')

@@ -1,5 +1,5 @@
 {
-  "recorded_at": "2026-12-07T12:33:07.459874+00:00",
+  "recorded_at": "2026-12-07T12:39:31.069884+00:00",
   "release": "0.4.0",
   "market_session": "2026-12-04",
   "directory": {
@@ -11,10 +11,10 @@
     "securities_in_provider_snapshot": 31154
   },
   "coverage_at_acceptance": {
-    "predicted": 581,
+    "predicted": 779,
     "stale": 0,
-    "failed": 47,
-    "pending": 30526
+    "failed": 71,
+    "pending": 30304
   },
   "coverage_is_not_complete": true,
   "providers": [
@@ -46,28 +46,37 @@
       "data_status": "ready",
       "forecast_model": "rolling-ridge-hgb-v1",
       "history_observations": 963,
-      "research_status": "complete",
+      "research_status": "partial",
       "model": "Qwen3.5-9B",
       "sections": [
         {
           "role": "equity",
-          "status": "complete"
+          "status": "complete",
+          "validation_issues": []
         },
         {
           "role": "news",
-          "status": "complete"
+          "status": "complete",
+          "validation_issues": []
         },
         {
           "role": "quant",
-          "status": "complete"
+          "status": "unverified",
+          "validation_issues": [
+            "empirical range described as a confidence interval"
+          ]
         },
         {
           "role": "market",
-          "status": "complete"
+          "status": "unverified",
+          "validation_issues": [
+            "empirical range described as a confidence interval"
+          ]
         },
         {
           "role": "risk",
-          "status": "complete"
+          "status": "complete",
+          "validation_issues": []
         }
       ],
       "seconds": 151.07,
@@ -82,28 +91,36 @@
       "data_status": "ready",
       "forecast_model": "rolling-ridge-hgb-v1",
       "history_observations": 963,
-      "research_status": "complete",
+      "research_status": "partial",
       "model": "Qwen3.5-9B",
       "sections": [
         {
           "role": "equity",
-          "status": "complete"
+          "status": "complete",
+          "validation_issues": []
         },
         {
           "role": "news",
-          "status": "complete"
+          "status": "complete",
+          "validation_issues": []
         },
         {
           "role": "quant",
-          "status": "complete"
+          "status": "unverified",
+          "validation_issues": [
+            "empirical range described as a confidence interval",
+            "formal statistical significance was not tested"
+          ]
         },
         {
           "role": "market",
-          "status": "complete"
+          "status": "complete",
+          "validation_issues": []
         },
         {
           "role": "risk",
-          "status": "complete"
+          "status": "complete",
+          "validation_issues": []
         }
       ],
       "seconds": 162.89,
@@ -115,8 +132,8 @@
     }
   ],
   "verification": {
-    "mac_pytest_passed": 46,
-    "isaac_pytest_passed": 46,
+    "mac_pytest_passed": 47,
+    "isaac_pytest_passed": 47,
     "worker_checks": 14,
     "hosted_directory_matches_local": true,
     "cloud_research_round_trip": true,
@@ -132,6 +149,11 @@
       "hosted_registered": true,
       "private_plugin_installed": true,
       "authenticated_client_invocation": "not verified; tools not loaded into current chat"
+    },
+    "semantic_review": {
+      "enabled": true,
+      "scope": "Unsupported confidence-interval and statistical-significance claims; not a complete fact checker",
+      "withheld_reports": 3
     }
   },
   "scope": {

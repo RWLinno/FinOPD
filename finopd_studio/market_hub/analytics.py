@@ -28,7 +28,7 @@ def numerical(frame,private=None,cost_bps=12.5):
         blocks=p.shift(-6)/p.shift(-1)-1;blocks=blocks.dropna().to_numpy();drift=float(returns.ewm(span=min(60,len(returns)),adjust=False).mean().iloc[-1])*len(returns)/(len(returns)+1000)
         expected=(1+drift)**5-1;residual=blocks-np.mean(blocks);low,high=np.quantile(residual,[.05,.95])+expected
         forecast={'expected_return':expected,'low_return':float(low),'high_return':float(high),'positive_after_cost_frequency':float(np.mean(expected+residual>2*cost_bps/1e4)),'cv_mae':None,'rank_ic':None,'direction_accuracy':None,'validation_observations':0,'training_rows':len(returns),'quality':'limited_history_prior','drivers':[],'method':'Shrinkage return prior; no out-of-sample skill claim'};model='shrinkage-return-prior-v1'
-    forecast.update(session=str(f.index[-1].date()),horizon_sessions=5,execution='observe close t; enter close t+1; exit close t+6',model=model)
+    forecast.update(session=str(f.index[-1].date()),horizon_sessions=5,execution='observe close t; enter close t+1; exit close t+6',model=model,interval_kind='Empirical 5th–95th percentile residual range; not a confidence interval',formal_significance_test=None)
     daily=returns.tail(252).to_numpy();var=-np.quantile(daily,.05);cvar=-np.mean(daily[daily<=np.quantile(daily,.05)])
     flags=[]
     if technicals['average_dollar_volume_20']<1000000:flags.append('Low average dollar volume; execution costs may be materially higher')

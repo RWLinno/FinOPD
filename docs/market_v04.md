@@ -43,6 +43,10 @@ Sources: [Finnhub API](https://finnhub.io/docs/api),
   remains unchanged. Evidence is bounded by fields/rows rather than truncating
   JSON; reports with missing/unknown source IDs are withheld. Citation-ID checking
   does not independently establish factual correctness of every generated claim.
+  A conservative semantic check also withholds unsupported confidence-interval
+  and statistical-significance assertions. Three sections in the initial AAPL/MSFT
+  review were withheld; the numerical overview remains available. This heuristic
+  is not a comprehensive fact checker.
 - Site D1 stores directory/detail projections and cloud jobs. An outbound bridge
   publishes bounded incremental batches. Credentials and private factor formulas
   stay on the computation host; no raw private bank is sent to D1 or the browser.
@@ -88,7 +92,7 @@ market workers and session-aware watchlist refresh. `scripts/workspace_services.
 also supervises daily portfolio updates, model forwarding and optional hosted
 bridges. Machine reboot/autostart is not configured by this code.
 
-`pytest -q` covers 46 checks at acceptance, including API lifecycle, durable
+`pytest -q` covers 47 checks at acceptance, including API lifecycle, durable
 priority/resume/cancellation, provider redirect credential stripping, entitlement
 caching, rate limits, query escaping and outcome maturity. `node
 tests/test_market_worker.mjs` verifies the actual generated migrations and D1 API
