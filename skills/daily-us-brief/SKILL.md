@@ -3,7 +3,16 @@ name: finopd-daily-us-brief
 description: Summarize saved US equity research briefs with evidence, uncertainty and dated observations.
 ---
 
-Use the FinOPD MCP `market_status`, `latest_portfolio` and `model_experiments` tools.
+For the all-market workspace, start with `market_coverage` and `screen_us_stocks`.
+Read the selected securities with `read_stock_evidence`. If the user requests fresh
+model research, call `request_stock_research`, then inspect `read_research_job` and
+read the completed stock evidence. A queued job is not a completed report. Compare
+source sessions with the latest completed exchange session; weekends alone do not
+make prices stale. Respect unavailable Finnhub candle entitlements and explicitly
+label supplementary historical prices. Directory coverage is not forecast coverage.
+
+For the local portfolio service use `market_status`, `latest_portfolio` and
+`model_experiments`.
 Use `latest_briefs` only for an explicitly requested legacy agent report. A missing report is
 missing evidence, not a HOLD recommendation. Check that the session equals the
 latest completed US session. Label older reports as stale. Distinguish actual model

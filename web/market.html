@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#12243b">
+  <meta name="description" content="FinOPD market research workspace: US securities, calculated forecasts, company evidence, watchlists and research task tracking.">
+  <title>FinOPD · Market workspace</title>
+  <link rel="stylesheet" href="/market.css">
+  <script src="/market.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip" data-i18n="skip">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="/index.html" aria-label="FinOPD product home" data-i18n-aria="productHome"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>FinOPD</a>
+  <nav class="main-nav" aria-label="Workspace navigation" data-i18n-aria="workspaceNav">
+    <button type="button" class="nav-button active" data-view="market" aria-current="page" data-i18n="market">Market</button>
+    <button type="button" class="nav-button" data-view="watchlist" data-i18n="watchlist">Watchlist</button>
+    <button type="button" class="nav-button" data-view="jobs"><span data-i18n="runQueue">Run queue</span><span class="nav-count" id="running-count" hidden></span></button>
+    <a href="/desk.html" class="nav-link" data-i18n="portfolio">Portfolio</a>
+  </nav>
+  <div class="header-actions"><div class="session-label"><span data-i18n="session">Market session</span><time id="market-session">—</time></div><button class="language-button" type="button" id="language-toggle" aria-label="Switch language">中文</button></div>
+</header>
+<main id="main" tabindex="-1" class="workspace">
+  <div id="connection-banner" class="connection-banner" role="status" hidden><span id="connection-message"></span><button class="text-button" type="button" id="retry-connection" data-i18n="retry">Retry</button></div>
+  <section class="view" id="market-view" aria-labelledby="market-heading">
+    <div class="page-heading"><div><h1 id="market-heading" data-i18n="marketTitle">The US equity market, in view.</h1><p id="market-subtitle" data-i18n="marketSubtitle">Find securities, inspect forecast coverage, and build a research queue.</p></div><div class="heading-actions"><button type="button" class="button secondary" id="sync-directory" data-i18n="syncDirectory">Sync directory</button><button type="button" class="button primary" id="scan-market" data-i18n="scanMarket">Scan full market</button></div></div>
+    <section class="coverage-band" aria-label="Market coverage" data-i18n-aria="marketCoverage">
+      <div class="coverage-primary"><span data-i18n="directorySecurities">Directory securities</span><strong id="coverage-total">—</strong><span id="coverage-breakdown" class="secondary-text"></span></div>
+      <div><span data-i18n="forecastReady">Forecasts available</span><strong id="coverage-predicted">—</strong><span id="coverage-ratio" class="secondary-text"></span></div>
+      <div><span data-i18n="staleForecasts">Stale forecasts</span><strong id="coverage-stale">—</strong><span data-i18n="refreshBeforeUse" class="secondary-text">Refresh before using</span></div>
+      <div><span data-i18n="queuedWork">Pending analysis</span><strong id="coverage-pending">—</strong><span id="coverage-failed" class="secondary-text"></span></div>
+    </section>
+    <div class="coverage-foot"><span id="universe-source" data-i18n="directoryLoading">Connecting to the market directory…</span><span id="provider-summary"></span></div>
+    <section class="scan-progress" id="scan-progress" aria-live="polite" hidden><div><strong id="scan-title"></strong><span id="scan-message"></span></div><progress id="scan-progress-bar" max="1" value="0"></progress><span id="scan-percent"></span><button class="text-button" type="button" data-view="jobs" data-i18n="viewQueue">View queue</button></section>
+    <section class="market-table-panel" aria-labelledby="universe-title">
+      <form id="filter-form" class="filter-bar" role="search">
+        <div class="search-field"><label for="symbol-search" data-i18n="searchLabel">Find a security</label><div class="search-input"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg><input id="symbol-search" name="q" type="search" autocomplete="off" placeholder="Symbol or company name" data-i18n-placeholder="searchPlaceholder"></div></div>
+        <div class="filter-field"><label for="security-kind" data-i18n="securityType">Security type</label><select id="security-kind" name="kind"><option value="stock" data-i18n="stocks">Stocks</option><option value="etf" data-i18n="etfs">ETFs</option><option value="all" data-i18n="allSecurities">All securities</option></select></div>
+        <div class="filter-field"><label for="exchange-filter" data-i18n="exchange">Exchange</label><select id="exchange-filter" name="exchange"><option value="" data-i18n="allExchanges">All exchanges</option><option value="NASDAQ">Nasdaq</option><option value="NYSE">NYSE</option><option value="AMEX">NYSE American</option><option value="ARCA">NYSE Arca</option><option value="CBOE">Cboe</option><option value="OTC">OTC</option></select></div>
+        <div class="filter-field"><label for="sort-order" data-i18n="sortBy">Sort by</label><select id="sort-order" name="sort"><option value="symbol" data-i18n="symbol">Symbol</option><option value="forecast" data-i18n="forecastHighFirst">Forecast, high first</option><option value="market_cap" data-i18n="marketCapHighFirst">Market cap, high first</option></select></div>
+      </form>
+      <div class="table-heading"><div><h2 id="universe-title" data-i18n="listedUniverse">Listed universe</h2><span id="universe-count" class="secondary-text">—</span></div><button type="button" class="text-button" id="refresh-market" data-i18n="refresh">Refresh</button></div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="US securities" data-i18n-aria="usSecurities">
+        <table class="securities-table"><thead><tr><th class="watch-column"><span class="sr-only" data-i18n="watchlist">Watchlist</span></th><th data-i18n="security">Security</th><th data-i18n="exchange">Exchange</th><th class="number" data-i18n="price">Price</th><th class="number" data-i18n="dailyChange">1D change</th><th class="number" data-i18n="forecast5d">5D forecast</th><th class="number" data-i18n="forecastRange">Empirical 90% range</th><th data-i18n="coverage">Coverage</th><th><span class="sr-only" data-i18n="research">Research</span></th></tr></thead><tbody id="securities-body"><tr><td colspan="9" class="table-empty" data-i18n="loadingDirectory">Loading market directory…</td></tr></tbody></table>
+      </div>
+      <div class="table-footer"><span id="page-description">—</span><div class="pagination"><button type="button" class="button secondary small" id="previous-page" disabled data-i18n="previous">Previous</button><span id="page-number">—</span><button type="button" class="button secondary small" id="next-page" disabled data-i18n="next">Next</button></div></div>
+    </section>
+    <p class="data-note" data-i18n="coverageNote">A listing is not a completed forecast. Unprocessed and stale securities remain visible; coverage depends on available history and data permissions.</p>
+  </section>
+  <section class="view" id="watchlist-view" hidden aria-labelledby="watchlist-heading">
+    <div class="page-heading"><div><h1 id="watchlist-heading" data-i18n="watchlistTitle">Your research shortlist.</h1><p data-i18n="watchlistSubtitle">Keep the securities you follow together, with their latest available evidence.</p></div><button type="button" class="button primary" id="scan-watchlist" data-i18n="scanWatchlist">Analyze watchlist</button></div>
+    <div id="watchlist-error" class="inline-error" role="alert" hidden></div><div id="watchlist-content"></div>
+  </section>
+  <section class="view" id="jobs-view" hidden aria-labelledby="jobs-heading">
+    <div class="page-heading"><div><h1 id="jobs-heading" data-i18n="jobsTitle">Research in progress.</h1><p data-i18n="jobsSubtitle">Follow directory updates, market scans, security analysis and model research.</p></div><button type="button" class="button secondary" id="refresh-jobs" data-i18n="refresh">Refresh</button></div>
+    <div id="jobs-content"></div>
+    <p class="data-note" data-i18n="queueNote">Full-market scans progress within the provider's limits. Unavailable data is reported explicitly; an unfinished scan is not presented as complete.</p>
+  </section>
+  <footer class="workspace-footer"><span>FinOPD</span><a href="/desk.html#experiments" data-i18n="experiments">Method & experiment records</a><span data-i18n="boundary">Decision support. Forecasts are uncertain; no orders are placed.</span></footer>
+</main>
+<div class="research-overlay" id="research-overlay" hidden>
+  <div class="overlay-backdrop" data-close-research></div>
+  <section class="research-sheet" role="dialog" aria-modal="true" aria-labelledby="research-title" tabindex="-1">
+    <header class="research-header"><div class="research-identity"><div class="ticker-line"><span id="detail-symbol"></span><span id="detail-exchange" class="pill"></span></div><h2 id="research-title"></h2><p id="detail-profile-line"></p></div><button type="button" class="icon-button close-button" data-close-research aria-label="Close research" data-i18n-aria="closeResearch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg></button></header>
+    <div class="research-controls"><div class="detail-quote"><strong id="detail-price">—</strong><span id="detail-change">—</span><span id="detail-quote-source" class="secondary-text"></span></div><div class="detail-actions"><button type="button" class="button secondary" id="detail-watch" data-i18n="addWatchlist">Add to watchlist</button><button type="button" class="button primary" id="analyze-security" data-i18n="analyzeSecurity">Update analysis</button></div></div>
+    <div class="detail-job" id="detail-job" hidden aria-live="polite"></div>
+    <nav class="detail-tabs" aria-label="Research sections" data-i18n-aria="researchSections"><button type="button" class="active" data-detail-tab="overview" aria-current="page" data-i18n="overview">Overview</button><button type="button" data-detail-tab="fundamentals" data-i18n="fundamentals">Fundamentals</button><button type="button" data-detail-tab="news" data-i18n="news">News & catalysts</button><button type="button" data-detail-tab="earnings" data-i18n="earnings">Earnings & consensus</button><button type="button" data-detail-tab="research" data-i18n="modelResearch">Model research</button><button type="button" data-detail-tab="sources" data-i18n="sources">Sources</button></nav>
+    <div class="detail-body" id="detail-body"><p class="empty-copy" data-i18n="loadingSecurity">Loading security evidence…</p></div>
+    <footer class="research-footer"><span id="detail-updated"></span><div><button type="button" class="text-button" id="export-security" data-i18n="exportEvidence">Export evidence</button><a id="portfolio-handoff" href="/desk.html" class="button secondary" data-i18n="openPortfolio">Open portfolio workspace</a></div></footer>
+  </section>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

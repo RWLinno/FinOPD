@@ -1,7 +1,8 @@
 # FinOPD · Quantitative decision workspace
 
-A bilingual US equity workstation for dated market analysis, five-session forecasts,
-portfolio construction, tail-risk simulation and inspectable model experiments.
+A bilingual, API-backed US market workstation: searchable listed/OTC securities,
+quotes, fundamentals, news, earnings, five-session numerical forecasts, grounded
+Qwen specialist research, constrained portfolios and inspectable experiments.
 All displayed results come from the calculation service. The product contains no
 mock outcomes, fixed recommendations or brokerage order execution.
 
@@ -16,14 +17,22 @@ python3.12 -m venv .venv
 FINOPD_ENABLE_YFINANCE=1 .venv/bin/uvicorn finopd_studio.app:get_app --factory --host 127.0.0.1 --port 8765
 ```
 
-Open `http://127.0.0.1:8765/desk.html`. Set the universe, capital, current holdings,
+Open `http://127.0.0.1:8765/market.html` for the market screener, watchlist, research
+and durable scan queue. For portfolio construction use `/desk.html`. Set the universe, capital, current holdings,
 position and volatility limits, then calculate. The service fits rolling models,
 constructs correlated scenarios, solves a constrained convex program and runs a
 cash/share execution ledger. Changing the inputs creates a new calculation.
 Forecasts and simulated risks are estimates; the historical ledger remains separate.
 
-Daily US data are fetched from Yahoo Finance. Raw prices and runtime results are
-not distributed. Data-source terms apply. A/HK profiles require local factors,
+Set `FINOPD_MARKET_CREDENTIALS` to a private JSON file containing `finnhub_api_key`
+(or provide `FINNHUB_API_KEY` through your process environment). Finnhub supplies
+the US directory, quotes, company profiles, metrics, news, earnings, analyst
+consensus and insider transactions. Historical-candle entitlement is checked;
+Yahoo Finance adjusted daily history is an explicitly labelled optional fallback.
+The application automatically refreshes the watchlist after each completed US
+session. Full-market scans are resumable, quota-aware jobs: directory size is
+reported separately from current forecasts, stale results and failed symbols.
+Raw prices and runtime results are not distributed. Data-source terms apply. A/HK profiles require local factors,
 calendars, execution costs and trading rules before enablement.
 
 ```bash
@@ -66,6 +75,11 @@ FINOPD_BASE_MODEL=/models/Qwen3.5-9B FINOPD_ADAPTER=/models/policy-adapter \
 export FINOPD_POLICY_URL=http://127.0.0.1:8768
 ```
 
+The same server exposes `/v1/chat/completions` with the policy adapter disabled
+for grounded research dialogue. Equity, news, quant, market-context and risk
+specialists use actual current evidence and checked source identifiers. Qwen
+reports do not override numerical forecasts or allocation constraints.
+
 The old Qwen2.5-VL adapter is a separate legacy version. It is not a compatible
 substitute for Qwen3.5-9B. Model artifacts and aggregate metrics are linked from
 the [experiment registry](experiments/registry.json). The evaluated adapter is
@@ -84,7 +98,10 @@ included. See [the provider contract](docs/private_factors.md).
 
 ## Memory, skills and MCP
 
-SQLite retains legacy dated briefs and admits only matured outcomes to memory.
+SQLite retains directory projections, TTL provider caches, durable prioritized
+jobs, watchlists and dated forecast snapshots. Forward outcomes enter memory only
+after the next-close entry and five-session holding window have elapsed.
+SQLite also retains legacy dated briefs and matured outcomes.
 The quant workspace stores actual calculations, input hashes and parameters in
 `runtime/`; experiment summaries live in `experiments/`.
 
@@ -98,7 +115,9 @@ python -m finopd_studio.mcp_server
 ```
 
 No MCP tool can read private formulas, execute shell commands or submit orders.
-Client configuration is in `examples/mcp.json`.
+Client configuration is in `examples/mcp.json`. The hosted workspace also exposes
+`screen_us_stocks`, `read_stock_evidence`, `request_stock_research`,
+`read_research_job` and `market_coverage` through its authenticated `/mcp` endpoint.
 
 ## Reproduce and inspect
 
@@ -112,7 +131,8 @@ python scripts/training/evaluate_policy.py --help
 ```
 
 Full method, experiment splits, measured outcomes and limitations are in
-[the engineering record](docs/engineering_v03.md). Public users can reproduce the
+[the engineering record](docs/engineering_v03.md) and
+[the all-market implementation record](docs/market_v04.md). Public users can reproduce the
 basic calculations. Reproducing private-factor results requires the corresponding
 private bank and price snapshot. All experiment launch commands are tracked in
 `todo_exp.sh`; completed runs are commented only after checking their artifacts.

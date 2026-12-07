@@ -24,6 +24,7 @@ def main():
     }
     if os.environ.get('FINOPD_SITE_URL') and os.environ.get('FINOPD_SITE_CREDENTIALS'):
         commands['site'] = [sys.executable, '-u', 'scripts/site_engine_worker.py']
+        commands['market_site'] = [sys.executable, '-u', '-m', 'scripts.market_cloud_worker']
     if os.environ.get('FINOPD_POLICY_SSH_HOST'):
         commands['policy_forward'] = [
             'ssh', '-N', '-o', 'BatchMode=yes', '-o', 'ExitOnForwardFailure=yes',

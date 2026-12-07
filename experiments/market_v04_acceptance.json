@@ -1,0 +1,146 @@
+{
+  "recorded_at": "2026-12-07T12:33:07.459874+00:00",
+  "release": "0.4.0",
+  "market_session": "2026-12-04",
+  "directory": {
+    "total": 31154,
+    "equities": 21779,
+    "etfs": 6715,
+    "as_of": "2026-12-07T12:11:47.133624+00:00",
+    "source": "Finnhub US security directory",
+    "securities_in_provider_snapshot": 31154
+  },
+  "coverage_at_acceptance": {
+    "predicted": 581,
+    "stale": 0,
+    "failed": 47,
+    "pending": 30526
+  },
+  "coverage_is_not_complete": true,
+  "providers": [
+    {
+      "id": "finnhub",
+      "configured": true,
+      "capabilities": {
+        "quotes": true,
+        "fundamentals": true,
+        "news": true,
+        "earnings": true,
+        "recommendations": true,
+        "history": false
+      },
+      "history_entitlement": "not entitled"
+    },
+    {
+      "id": "yahoo",
+      "configured": true,
+      "capabilities": {
+        "history": true
+      },
+      "role": "Supplementary adjusted historical prices; not a licensed live feed"
+    }
+  ],
+  "research_smoke": [
+    {
+      "symbol": "AAPL",
+      "data_status": "ready",
+      "forecast_model": "rolling-ridge-hgb-v1",
+      "history_observations": 963,
+      "research_status": "complete",
+      "model": "Qwen3.5-9B",
+      "sections": [
+        {
+          "role": "equity",
+          "status": "complete"
+        },
+        {
+          "role": "news",
+          "status": "complete"
+        },
+        {
+          "role": "quant",
+          "status": "complete"
+        },
+        {
+          "role": "market",
+          "status": "complete"
+        },
+        {
+          "role": "risk",
+          "status": "complete"
+        }
+      ],
+      "seconds": 151.07,
+      "usage": {
+        "prompt_tokens": 17033,
+        "completion_tokens": 2149
+      },
+      "numeric_decisions_modified": false
+    },
+    {
+      "symbol": "MSFT",
+      "data_status": "ready",
+      "forecast_model": "rolling-ridge-hgb-v1",
+      "history_observations": 963,
+      "research_status": "complete",
+      "model": "Qwen3.5-9B",
+      "sections": [
+        {
+          "role": "equity",
+          "status": "complete"
+        },
+        {
+          "role": "news",
+          "status": "complete"
+        },
+        {
+          "role": "quant",
+          "status": "complete"
+        },
+        {
+          "role": "market",
+          "status": "complete"
+        },
+        {
+          "role": "risk",
+          "status": "complete"
+        }
+      ],
+      "seconds": 162.89,
+      "usage": {
+        "prompt_tokens": 17335,
+        "completion_tokens": 2154
+      },
+      "numeric_decisions_modified": false
+    }
+  ],
+  "verification": {
+    "mac_pytest_passed": 46,
+    "isaac_pytest_passed": 46,
+    "worker_checks": 14,
+    "hosted_directory_matches_local": true,
+    "cloud_research_round_trip": true,
+    "browser": {
+      "browser": "Edge",
+      "search_and_research_panels": true,
+      "language_persists": true,
+      "mobile_viewport": 390,
+      "mobile_document_width": 390
+    },
+    "mcp": {
+      "local_protocol_tests_passed": true,
+      "hosted_registered": true,
+      "private_plugin_installed": true,
+      "authenticated_client_invocation": "not verified; tools not loaded into current chat"
+    }
+  },
+  "scope": {
+    "orders": false,
+    "historical_candles_finnhub_entitled": false,
+    "alternative_history": "Yahoo Finance adjusted daily OHLCV",
+    "private_formulas_exported": false,
+    "market_credentials_exported": false,
+    "full_market_scan": "running; coverage above is the actual subset"
+  },
+  "comparison": "No measured overall superiority or profitability claim against TradingAgents"
+}

@@ -185,6 +185,8 @@ def create_app(service: Optional[StudioService] = None) -> FastAPI:
 
     from .quant.api import register_quant
     register_quant(app)
+    from .market_hub.api import register_market
+    register_market(app)
 
     web = Path(__file__).resolve().parent.parent / "web"
     if web.exists(): app.mount("/", StaticFiles(directory=web, html=True), name="web")

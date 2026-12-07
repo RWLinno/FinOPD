@@ -78,3 +78,18 @@ factor formulas. The private factor bank, market cache and episode predictions s
 on the calculation server. Daily market availability still depends on the data
 provider; network/data failures remain visible rather than being replaced with
 synthetic values.
+
+## All-market research extension
+
+The market API uses `market_entities` and `market_jobs`, introduced by the generated
+`0001_cute_paladin.sql` migration. Keep applied migration history immutable.
+`market_cloud_worker.py` publishes incremental directory/detail changes from the
+local SQLite store and transports research jobs. It uses the same private bridge
+credentials as the portfolio worker. The supervisor starts both bridges.
+
+The Worker exposes `/v1/market/*` and authenticated Site `/mcp` tools. Keep the
+current Site audience unchanged; do not expose the loopback computation API.
+`FINOPD_MARKET_CREDENTIALS` is the local private JSON credential-file path, not a
+Worker or browser setting. The Site receives calculation results and provenance,
+not the Finnhub key or private factor formulas. Queue progress persists across
+restarts, but new data and model jobs require a running computation host.

@@ -1,0 +1,84 @@
+{
+  "source_calculation_id": "5cb5e7d5eae592dfed50",
+  "period": {
+    "start": "2026-06-08",
+    "end": "2026-12-04"
+  },
+  "net_return": -0.11330245512190834,
+  "gross_asset_pnl_fraction": -0.1002168693445457,
+  "transaction_cost_fraction": 0.013085585777362648,
+  "benchmark_return": -0.06469286304396149,
+  "active_return": -0.04860959207794685,
+  "capital_example": 100000,
+  "ending_equity_example": 88669.75448780916,
+  "symbols": [
+    "CSCO",
+    "GS",
+    "JNJ",
+    "JPM",
+    "NVDA",
+    "WMT"
+  ],
+  "by_asset": [
+    {
+      "symbol": "CSCO",
+      "gross_pnl_fraction": -0.007255292660699231,
+      "allocated_fees_fraction": 0.00220022137714455,
+      "net_contribution_fraction": -0.009455514037843782,
+      "mean_weight": 0.06123732825574847,
+      "asset_period_return": -0.08362066113305966
+    },
+    {
+      "symbol": "GS",
+      "gross_pnl_fraction": -0.03022987486290254,
+      "allocated_fees_fraction": 0.0017471204275365045,
+      "net_contribution_fraction": -0.03197699529043905,
+      "mean_weight": 0.09615931278507757,
+      "asset_period_return": -0.1973022223473695
+    },
+    {
+      "symbol": "JNJ",
+      "gross_pnl_fraction": -0.0043016199853804496,
+      "allocated_fees_fraction": 0.002648630174344537,
+      "net_contribution_fraction": -0.0069502501597249865,
+      "mean_weight": 0.17432078047015653,
+      "asset_period_return": 0.1432814103128055
+    },
+    {
+      "symbol": "JPM",
+      "gross_pnl_fraction": 0.004464077249506574,
+      "allocated_fees_fraction": 0.0017867532563794332,
+      "net_contribution_fraction": 0.0026773239931271405,
+      "mean_weight": 0.08287329601912483,
+      "asset_period_return": 0.026142558352183265
+    },
+    {
+      "symbol": "NVDA",
+      "gross_pnl_fraction": -0.06383153304531398,
+      "allocated_fees_fraction": 0.0029084911040250187,
+      "net_contribution_fraction": -0.06674002414933901,
+      "mean_weight": 0.11169289982830453,
+      "asset_period_return": -0.3314403780070496
+    },
+    {
+      "symbol": "WMT",
+      "gross_pnl_fraction": 0.0009373739602439431,
+      "allocated_fees_fraction": 0.0017943694379326052,
+      "net_contribution_fraction": -0.0008569954776886621,
+      "mean_weight": 0.14623650299835922,
+      "asset_period_return": 0.06883807103741657
+    }
+  ],
+  "monthly_pnl_fraction_of_initial": {
+    "2026-06": -0.009131386838100546,
+    "2026-07": -0.013725938913049563,
+    "2026-08": 0.02417662234347167,
+    "2026-09": -0.03752394822872589,
+    "2026-10": -0.0045591235526129745,
+    "2026-11": -0.05643970061463349,
+    "2026-12": -0.01609897931825753
+  },
+  "reconciliation_error": 5.551115123125783e-17,
+  "policy_model_used": false,
+  "note": "Arithmetic attribution relative to initial capital. Saved target weights replayed exactly; this explains the old run and does not select a new strategy."
+}

@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {DatabaseSync} from 'node:sqlite';
+import vm from 'node:vm';
+const db=new DatabaseSync(':memory:');
+for(const name of fs.readdirSync('deploy/drizzle').filter(n=>n.endsWith('.sql')).sort())db.exec(fs.readFileSync('deploy/drizzle/'+name,'utf8'));
+const wrapper=sql=>{let args=[];return {bind(...a){args=a;return this;},async first(){return db.prepare(sql).get(...args)||null;},async all(){return {results:db.prepare(sql).all(...args)};},async run(){const r=db.prepare(sql).run(...args);return {meta:{changes:r.changes}};}};};const DB={prepare:wrapper,async batch(items){const rows=[];for(const i of items){try{rows.push(await i.all());}catch(e){if(!e.message.includes('does not return data'))throw e;rows.push(await i.run());}}return rows;}};
+const context=vm.createContext({Response,Request,URL,URLSearchParams,Date,JSON,Math,Number,String,Map,Set,crypto,parseInt,decodeURIComponent,encodeURIComponent});
+vm.runInContext(fs.readFileSync('deploy/market-api.js','utf8')+'\nglobalThis.market=handleMarket;globalThis.mcp=handleMarketMcp;',context);
+const env={DB,FINOPD_BACKEND_TOKEN:'test-secret'},base='https://finopd.test';
+async function api(path,body,auth=false){return context.market(new Request(base+path,body?{method:'POST',headers:{'Content-Type':'application/json',...(auth?{Authorization:'Bearer test-secret'}:{})},body:JSON.stringify(body)}:undefined),env);}
+assert.equal((await api('/_engine/market/sync',{})).status,401);
+const status={session:'2026-12-04',universe:{total:2},coverage:{predicted:1},jobs:[],watchlist:['AAPL']};
+const changes=[{seq:1,kind:'symbol',key:'AAPL',payload:{symbol:'AAPL',name:'Apple',kind:'stock',exchange:'XNAS',forecast:{expected_return:.01}}},{seq:2,kind:'symbol',key:'SPY',payload:{symbol:'SPY',name:'S&P fund',kind:'etf',exchange:'ARCX'}},{seq:3,kind:'detail',key:'AAPL',payload:{symbol:'AAPL',quote:{price:123},forecast:{expected_return:.01}}}];
+let r=await api('/_engine/market/sync',{status,changes,after:0,jobs:[]},true);assert.equal(r.status,200);
+assert.equal((await (await api('/v1/market/universe?q=app')).json()).total,1);
+assert.equal((await (await api('/v1/market/universe?q=%25')).json()).total,0);
+assert.equal((await (await api('/v1/market/universe?kind=etf')).json()).total,1);
+assert.equal((await (await api('/v1/market/stock/AAPL')).json()).quote.price,123);
+r=await api('/v1/market/jobs',{action:'research',symbol:'AAPL'});assert.equal(r.status,202);const job=await r.json();
+r=await api('/_engine/market/sync',{status,changes:[],after:3,jobs:[]},true);assert.equal((await r.json()).jobs[0].id,job.id);
+r=await api('/v1/market/jobs/'+job.id+'/cancel',{});assert.equal((await r.json()).status,'cancelled');
+await api('/_engine/market/sync',{status,changes:[],after:3,jobs:[{id:job.id,status:'running'}]},true);
+assert.equal((await (await api('/v1/market/jobs/'+job.id)).json()).status,'cancelled');
+assert.equal((await api('/v1/market/jobs',{action:'research',symbol:'../../etc'})).status,422);
+await api('/v1/market/watchlist',{symbols:['AAPL','SPY']});assert.equal((await (await api('/v1/market/watchlist')).json()).symbols.length,2);
+const rpc=await context.mcp(new Request(base+'/mcp',{method:'POST',body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'read_stock_evidence',arguments:{symbol:'AAPL'}}})}),env);const content=(await rpc.json()).result.content[0].text;assert.equal(JSON.parse(content).quote.price,123);
+console.log(JSON.stringify({checks:14,result:'passed',covers:['D1 migrations','search escaping','provider-secret auth','quote routing','durable jobs','cancellation race','watchlist','MCP evidence']}));
