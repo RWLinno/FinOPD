@@ -1,0 +1,404 @@
+{
+  "experiments": [
+    {
+      "id": "fb39a3837acf7c8e11da",
+      "name": "Public OHLCV ensemble",
+      "date": "2026-12-07",
+      "model": "50% ridge + 50% histogram gradient boosting",
+      "status": "superseded",
+      "metrics": {
+        "total_return": -0.12779243780878868,
+        "annual_return": -0.2392539684564643,
+        "sharpe": -2.3963186637020715,
+        "max_drawdown": 0.1369212507466886,
+        "annual_vol": 0.11145806797209444,
+        "observations": 126,
+        "start": "2026-06-08",
+        "end": "2026-12-04"
+      },
+      "benchmark": {
+        "total_return": -0.06469286304396149,
+        "annual_return": -0.12520055955909826,
+        "sharpe": -0.6242363465052385,
+        "max_drawdown": 0.15768411460537635,
+        "annual_vol": 0.18658390623629023,
+        "observations": 126,
+        "start": "2026-06-08",
+        "end": "2026-12-04"
+      },
+      "parameters": {
+        "capital": 100000,
+        "target_vol": 0.12,
+        "max_weight": 0.3,
+        "risk_aversion": 6.0,
+        "cost_bps": 12.5,
+        "simulations": 4096,
+        "seed": 42
+      },
+      "factor_hash": null,
+      "protocol": "purged rolling forecasts; 5-session rebalance; next-close execution; cash/share ledger",
+      "selection_on_this_window": false,
+      "factor_selection_cutoff": null,
+      "universe": [
+        "CSCO",
+        "NVDA",
+        "GS",
+        "JPM",
+        "WMT",
+        "JNJ"
+      ],
+      "reason": "SLSQP debugging run; do not use for final performance evidence"
+    },
+    {
+      "id": "7a2f7085151e71e7f3a4",
+      "name": "Private factor ensemble",
+      "date": "2026-12-07",
+      "model": "50% ridge + 50% histogram gradient boosting",
+      "status": "superseded",
+      "metrics": {
+        "total_return": 0.006945219249801404,
+        "annual_return": 0.013938674570030729,
+        "sharpe": 0.2073533874912332,
+        "max_drawdown": 0.055137384141944246,
+        "annual_vol": 0.08342005149938694,
+        "observations": 126,
+        "start": "2026-06-08",
+        "end": "2026-12-04"
+      },
+      "benchmark": {
+        "total_return": -0.06469286304396149,
+        "annual_return": -0.12520055955909826,
+        "sharpe": -0.6242363465052385,
+        "max_drawdown": 0.15768411460537635,
+        "annual_vol": 0.18658390623629023,
+        "observations": 126,
+        "start": "2026-06-08",
+        "end": "2026-12-04"
+      },
+      "parameters": {
+        "capital": 100000,
+        "target_vol": 0.12,
+        "max_weight": 0.3,
+        "risk_aversion": 6.0,
+        "cost_bps": 12.5,
+        "simulations": 4096,
+        "seed": 42
+      },
+      "factor_hash": "8fa46995c218ada6c8e329a739ade29c710a7d01f769c485a9f46c3baf0d0266",
+      "protocol": "purged rolling forecasts; 5-session rebalance; next-close execution; cash/share ledger",
+      "selection_on_this_window": false,
+      "factor_selection_cutoff": "2022-12-31",
+      "universe": [
+        "CSCO",
+        "NVDA",
+        "GS",
+        "JPM",
+        "WMT",
+        "JNJ"
+      ],
+      "reason": "SLSQP debugging run; do not use for final performance evidence"
+    },
+    {
+      "id": "1cbe0c9db850518053cd",
+      "name": "Selected public forecast",
+      "date": "2026-12-07",
+      "model": "individual \u00b7 50% ridge + 50% histogram gradient boosting",
+      "status": "complete",
+      "metrics": {
+        "total_return": 0.1499336249191523,
+        "annual_return": 0.3223473417197016,
+        "sharpe": 3.021393361193801,
+        "max_drawdown": 0.03057301170419713,
+        "annual_vol": 0.09397541873644191,
+        "observations": 126,
+        "start": "2025-11-24",
+        "end": "2026-05-27"
+      },
+      "benchmark": {
+        "total_return": 0.21008278649464618,
+        "annual_return": 0.4643003501706475,
+        "sharpe": 2.522900691718008,
+        "max_drawdown": 0.08707717967232975,
+        "annual_vol": 0.15604172387373427,
+        "observations": 126,
+        "start": "2025-11-24",
+        "end": "2026-05-27"
+      },
+      "split": "held-out",
+      "parameters": {
+        "capital": 100000,
+        "target_vol": 0.12,
+        "max_weight": 0.3,
+        "risk_aversion": 6.0,
+        "cost_bps": 12.5,
+        "simulations": 4096,
+        "seed": 42,
+        "forecast_pooling": "individual"
+      },
+      "factor_hash": null,
+      "solver_failures": 0,
+      "selection": {
+        "public_pooling": "individual",
+        "public_validation_scores": {
+          "individual": -0.5462359667547234,
+          "pooled": -1.1666396133230978
+        },
+        "private_pooling": "pooled",
+        "private_validation_scores": {
+          "individual": 0.37848284554178563,
+          "pooled": 0.44262578065965485
+        },
+        "factor_hash": "8fa46995c218ada6c8e329a739ade29c710a7d01f769c485a9f46c3baf0d0266",
+        "criterion": "mean Sharpe across two noncontiguous 126-session validation windows ending 2023-12-29 and 2024-12-31",
+        "test_used": false
+      },
+      "symbols": [
+        "CSCO",
+        "GS",
+        "JNJ",
+        "JPM",
+        "NVDA",
+        "WMT"
+      ]
+    },
+    {
+      "id": "6b88369a49a1469c9db4",
+      "name": "Selected private forecast",
+      "date": "2026-12-07",
+      "model": "pooled \u00b7 50% ridge + 50% histogram gradient boosting",
+      "status": "complete",
+      "metrics": {
+        "total_return": 0.1359904562183467,
+        "annual_return": 0.29047431661916745,
+        "sharpe": 3.4802668959411402,
+        "max_drawdown": 0.024399849311640298,
+        "annual_vol": 0.07409162148774613,
+        "observations": 126,
+        "start": "2025-11-24",
+        "end": "2026-05-27"
+      },
+      "benchmark": {
+        "total_return": 0.21008278649464618,
+        "annual_return": 0.4643003501706475,
+        "sharpe": 2.522900691718008,
+        "max_drawdown": 0.08707717967232975,
+        "annual_vol": 0.15604172387373427,
+        "observations": 126,
+        "start": "2025-11-24",
+        "end": "2026-05-27"
+      },
+      "split": "held-out",
+      "parameters": {
+        "capital": 100000,
+        "target_vol": 0.12,
+        "max_weight": 0.3,
+        "risk_aversion": 6.0,
+        "cost_bps": 12.5,
+        "simulations": 4096,
+        "seed": 42,
+        "forecast_pooling": "pooled"
+      },
+      "factor_hash": "8fa46995c218ada6c8e329a739ade29c710a7d01f769c485a9f46c3baf0d0266",
+      "solver_failures": 0,
+      "selection": {
+        "public_pooling": "individual",
+        "public_validation_scores": {
+          "individual": -0.5462359667547234,
+          "pooled": -1.1666396133230978
+        },
+        "private_pooling": "pooled",
+        "private_validation_scores": {
+          "individual": 0.37848284554178563,
+          "pooled": 0.44262578065965485
+        },
+        "factor_hash": "8fa46995c218ada6c8e329a739ade29c710a7d01f769c485a9f46c3baf0d0266",
+        "criterion": "mean Sharpe across two noncontiguous 126-session validation windows ending 2023-12-29 and 2024-12-31",
+        "test_used": false
+      },
+      "symbols": [
+        "CSCO",
+        "GS",
+        "JNJ",
+        "JPM",
+        "NVDA",
+        "WMT"
+      ]
+    },
+    {
+      "id": "5cb5e7d5eae592dfed50",
+      "name": "Current private portfolio",
+      "date": "2026-12-07",
+      "model": "pooled \u00b7 50% ridge + 50% histogram gradient boosting",
+      "status": "complete",
+      "metrics": {
+        "total_return": -0.1133024551219084,
+        "annual_return": -0.21376746390716472,
+        "sharpe": -1.4046899477597674,
+        "max_drawdown": 0.16724317332012717,
+        "annual_vol": 0.16197229860912474,
+        "observations": 126,
+        "start": "2026-06-08",
+        "end": "2026-12-04"
+      },
+      "benchmark": {
+        "total_return": -0.06469286304396149,
+        "annual_return": -0.12520055955909826,
+        "sharpe": -0.6242363465052344,
+        "max_drawdown": 0.15768411460537646,
+        "annual_vol": 0.1865839062362904,
+        "observations": 126,
+        "start": "2026-06-08",
+        "end": "2026-12-04"
+      },
+      "split": "development monitor",
+      "parameters": {
+        "capital": 100000,
+        "target_vol": 0.12,
+        "max_weight": 0.3,
+        "risk_aversion": 6.0,
+        "cost_bps": 12.5,
+        "simulations": 4096,
+        "seed": 42,
+        "forecast_pooling": "pooled"
+      },
+      "factor_hash": "8fa46995c218ada6c8e329a739ade29c710a7d01f769c485a9f46c3baf0d0266",
+      "solver_failures": 0,
+      "selection": {
+        "public_pooling": "individual",
+        "public_validation_scores": {
+          "individual": -0.5462359667547234,
+          "pooled": -1.1666396133230978
+        },
+        "private_pooling": "pooled",
+        "private_validation_scores": {
+          "individual": 0.37848284554178563,
+          "pooled": 0.44262578065965485
+        },
+        "factor_hash": "8fa46995c218ada6c8e329a739ade29c710a7d01f769c485a9f46c3baf0d0266",
+        "criterion": "mean Sharpe across two noncontiguous 126-session validation windows ending 2023-12-29 and 2024-12-31",
+        "test_used": false
+      },
+      "symbols": [
+        "CSCO",
+        "GS",
+        "JNJ",
+        "JPM",
+        "NVDA",
+        "WMT"
+      ]
+    },
+    {
+      "id": "qwen35-step48-seed42",
+      "name": "Qwen3.5-9B exposure policy",
+      "date": "2026-12-07",
+      "model": "Qwen3.5-9B \u00b7 rank-16 LoRA \u00b7 selected step 48",
+      "status": "complete",
+      "metrics": {
+        "validation_utility": -0.0032117938631791164,
+        "test_utility": -0.0050305615367479874,
+        "test_action_accuracy": 0.5445614035087719
+      },
+      "evaluation": {
+        "protocol": "single-example inference matching deployment; selected checkpoint fixed before final test",
+        "verification": {
+          "mode": "adapter",
+          "seconds": 1031.0501263141632,
+          "batch_size": 1,
+          "adapter_sha256": "4efe593db787ecb1d52519b3289b0e6716c6ca2619fd165ef3064fd1b2b67b4f",
+          "reload_max_probability_error": 0.0,
+          "reload_samples": 100,
+          "reload_passed": true,
+          "finite": true,
+          "nonzero_lora_B": 72,
+          "lora_B_tensors": 72
+        },
+        "base_verification": {
+          "mode": "base",
+          "seconds": 887.6857993602753,
+          "batch_size": 1
+        },
+        "validation": {
+          "base": {
+            "episodes": 2075,
+            "mean_utility": -0.004051359278130722,
+            "mean_net_episode_return": 0.0008339892224460009,
+            "mean_exposure": 0.5784844804061464,
+            "action_accuracy": 0.18650602409638553,
+            "brier": 0.8067527871707486
+          },
+          "adapter": {
+            "episodes": 2075,
+            "mean_utility": -0.0032117938631791164,
+            "mean_net_episode_return": 0.0006095789781219763,
+            "mean_exposure": 0.44720308155539523,
+            "action_accuracy": 0.5590361445783133,
+            "brier": 0.6027839266552821
+          },
+          "utility_difference": 0.0008395654149516055,
+          "date_block_bootstrap_95": [
+            0.0003938780684240506,
+            0.0012724704946922402
+          ],
+          "bootstrap_block_observation_dates": 4,
+          "static_actions": {
+            "cash": 0.0,
+            "half": -0.002986977431459104,
+            "full": -0.007800274899465828
+          },
+          "test_used_for_selection": false
+        },
+        "test": {
+          "base": {
+            "episodes": 1425,
+            "mean_utility": -0.006185452145032147,
+            "mean_net_episode_return": -3.695152657569124e-05,
+            "mean_exposure": 0.5655881224964794,
+            "action_accuracy": 0.21894736842105264,
+            "brier": 0.7947568914895069
+          },
+          "adapter": {
+            "episodes": 1425,
+            "mean_utility": -0.0050305615367479874,
+            "mean_net_episode_return": -5.7955762024846594e-05,
+            "mean_exposure": 0.4447199907637479,
+            "action_accuracy": 0.5445614035087719,
+            "brier": 0.6068893006193417
+          },
+          "utility_difference": 0.001154890608284159,
+          "date_block_bootstrap_95": [
+            0.0004973397798851984,
+            0.001925394624144733
+          ],
+          "bootstrap_block_observation_dates": 4,
+          "static_actions": {
+            "cash": 0.0,
+            "half": -0.004703576184703513,
+            "full": -0.012037435661489316
+          },
+          "test_used_for_selection": false
+        },
+        "deployment_gate": {
+          "enabled": false,
+          "criterion": "validation block-bootstrap lower bound above base and mean utility above all static exposure baselines",
+          "test_used": false,
+          "portfolio_integration_enabled": false
+        }
+      },
+      "release": {
+        "repo": "rwlinno/finopd-qwen3.5-9b-policy",
+        "url": "https://huggingface.co/rwlinno/finopd-qwen3.5-9b-policy",
+        "commit": "44732b3bca37a026823dd8d07115c6e9b950e798",
+        "adapter_sha256": "4efe593db787ecb1d52519b3289b0e6716c6ca2619fd165ef3064fd1b2b67b4f",
+        "files": [
+          "README.md",
+          "adapter_config.json",
+          "adapter_model.safetensors",
+          "evaluation.json",
+          "policy_contract.json",
+          "selection.json"
+        ]
+      },
+      "note": "Advisory only; validation utility below cash and half-exposure baselines; not integrated in portfolio weights."
+    }
+  ]
+}

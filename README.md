@@ -1,13 +1,9 @@
-# FinOPD · Research workspace
+# FinOPD · Quantitative decision workspace
 
-A US equity research desk with dated price evidence, an explicit basic factor
-policy, model-assisted agent analysis, an empirical forecast range and time-safe
-memory. Includes a bilingual landing page and responsive interactive workspace.
-
-This `main` branch is the engineering iteration. `kdd` retains the prior research
-code. Exact reproduction of the accepted paper's performance is **not yet verified**.
-The statistical forecast and public-basic policy are engineering baselines, not
-the paper's reported FinOPD results. No brokerage orders are placed.
+A bilingual US equity workstation for dated market analysis, five-session forecasts,
+portfolio construction, tail-risk simulation and inspectable model experiments.
+All displayed results come from the calculation service. The product contains no
+mock outcomes, fixed recommendations or brokerage order execution.
 
 ## Run
 
@@ -20,90 +16,113 @@ python3.12 -m venv .venv
 FINOPD_ENABLE_YFINANCE=1 .venv/bin/uvicorn finopd_studio.app:get_app --factory --host 127.0.0.1 --port 8765
 ```
 
-Open `http://127.0.0.1:8765/desk.html` for the research desk, `/` for the landing page.
-Choose a ticker and **Update brief**. Public Yahoo Finance data is fetched on demand
-for research; source terms apply and no real market-data snapshots are distributed.
-Offline synthetic examples are explicitly labelled and have no market meaning.
+Open `http://127.0.0.1:8765/desk.html`. Set the universe, capital, current holdings,
+position and volatility limits, then calculate. The service fits rolling models,
+constructs correlated scenarios, solves a constrained convex program and runs a
+cash/share execution ledger. Changing the inputs creates a new calculation.
+Forecasts and simulated risks are estimates; the historical ledger remains separate.
+
+Daily US data are fetched from Yahoo Finance. Raw prices and runtime results are
+not distributed. Data-source terms apply. A/HK profiles require local factors,
+calendars, execution costs and trading rules before enablement.
 
 ```bash
-FINOPD_ENABLE_YFINANCE=1 .venv/bin/python scripts/daily_brief.py
-FINOPD_ENABLE_YFINANCE=1 .venv/bin/python scripts/brief_worker.py
+.venv/bin/python scripts/quant_daily_worker.py
 ```
 
-The worker saves one brief per ticker and completed session to `runtime/briefs.sqlite3`.
-It waits until 20 minutes after the US close, including early-close days, and skips
-already completed sessions. This is **in-app delivery**. External delivery is not
-configured. Default watchlist: JPM, GS, JNJ, NVDA, CSCO, WMT. A-share and Hong Kong
-profiles remain disabled until their factors, calendars, costs and trading rules
-are validated.
+The worker checks every five minutes and refreshes the selected universe after a
+new completed US session (20-minute post-close buffer, including early closes).
+It retains the user's current-position inputs; it never assumes proposed trades
+were executed. This is in-app delivery. External channels are not configured.
+Keep the services running. The hosted workspace uses a persistent D1 job queue and
+an outbound server agent; it does not need an inbound server port or a temporary
+tunnel. See [deployment instructions](deploy/README.md).
 
-With a working model endpoint, set `FINOPD_DAILY_MODE=live` for the worker.
-Failed model calls remain visible as basic reports and retry after 15 minutes.
-Keep the worker, market-data connection and model endpoint running for daily delivery;
-the static hosted preview does not run background jobs or connect to a local GPU.
+## Calculation and models
 
-## Models and private factors
+- 20 causal public OHLCV features, optional private factor provider, train-only
+  winsorization and standardization.
+- Equal-weight ridge/gradient-boosted forecasts; individual or shared cross-asset
+  fitting, selected using dated validation windows. Six-session label purge.
+- Ledoit–Wolf covariance, synchronous five-session block scenarios, CVaR,
+  turnover costs, concentration and ex-ante volatility constraints.
+- A CLARABEL convex solve with explicit feasibility checks. Failed solves return
+  cash and a failure status. Cash earns zero; shorting and leverage are disabled.
+- Five-session historical rebalancing, next-close fills, drifting shares,
+  transaction costs and final liquidation.
 
-`FINOPD_LLM_BASE_URL`, `FINOPD_LLM_MODEL`, and optionally `FINOPD_LLM_API_KEY` connect
-an OpenAI-compatible server. Live mode is unavailable without configuration; a failed
-agent refinement is explicitly reported and retains the basic result. The report's
-`model_used` is true only after an actual successful model response.
+The Qwen3.5-9B LoRA policy uses anonymous market features and three exposure actions.
+Its real action probabilities are shown as an advisory signal. It does not change
+portfolio weights until a separate portfolio-level validation establishes benefit.
+Training, validation selection and final test reporting are recorded separately;
+no global or guaranteed performance claim is made.
 
-`scripts/serve_model.py` loads an operator-specified local base and PEFT adapter on
-one GPU and binds only to loopback. Set `FINOPD_BASE_MODEL`, `FINOPD_ADAPTER` and
-`CUDA_VISIBLE_DEVICES`. Install the optional `model` dependencies separately.
-The adapter SHA-256 is served by `/v1/models`. Candidate checkpoints must not be
-described as final paper checkpoints without provenance validation.
+```bash
+# Install model dependencies in a separate GPU environment.
+pip install '.[model]'
+FINOPD_BASE_MODEL=/models/Qwen3.5-9B FINOPD_ADAPTER=/models/policy-adapter \
+  python scripts/serve_policy.py
+# Connect the workspace to this loopback server (or an SSH-forwarded equivalent).
+export FINOPD_POLICY_URL=http://127.0.0.1:8768
+```
 
-Only six standard, equal-weight US factors are included. Set
-`FINOPD_FACTOR_MANIFEST=/absolute/private/path/factors.jsonl` for an owner-managed
-provider. This file must be outside the checkout, web root and release archives.
-Its contents are frozen at service startup and fingerprinted. Private names and
-expressions are replaced with opaque IDs and `withheld` in responses. See
-[the provider contract](docs/private_factors.md).
+The old Qwen2.5-VL adapter is a separate legacy version. It is not a compatible
+substitute for Qwen3.5-9B. Model artifacts and aggregate metrics are linked from
+the [experiment registry](experiments/registry.json). The evaluated adapter is
+[available on Hugging Face](https://huggingface.co/rwlinno/finopd-qwen3.5-9b-policy),
+with its inference contract and complete aggregate evidence. It improves utility
+against the base but does not beat the cash baseline, so the validation gate is false.
 
-The original Hugging Face `rwlinno/finopd_ckpts` revision
-`72419c21d14f4ec803c26f53445ad5ca76927305` contains a Qwen2.5-VL-7B r16 adapter. It is
-not interchangeable with the Qwen3.5-9B decision-model adapter. Its factor file was
-already public; this release does not redistribute it.
+## Private factors
+
+The public implementation runs with standard features. Set
+`FINOPD_FACTOR_MANIFEST=/absolute/private/path/factors.jsonl` to use a private bank.
+Keep it outside the checkout, web root and release archives. The service freezes
+and hashes it at startup. Responses use opaque factor identifiers; names and
+expressions are withheld. No proprietary formula bank or training episodes are
+included. See [the provider contract](docs/private_factors.md).
 
 ## Memory, skills and MCP
 
-- SQLite retains actual dated briefs. Only outcomes that have matured before the
-  next decision enter memory; no future observations are admitted.
-- `skills/daily-us-brief/SKILL.md` defines an evidence-based briefing workflow.
-- `.venv/bin/python -m finopd_studio.mcp_server` exposes `market_status` and
-  `latest_briefs` through the official MCP Python SDK's v1 compatibility line.
-  Both tools are read-only; neither can access factor source, run shell commands
-  or submit orders. An example client configuration is in `examples/mcp.json`.
+SQLite retains legacy dated briefs and admits only matured outcomes to memory.
+The quant workspace stores actual calculations, input hashes and parameters in
+`runtime/`; experiment summaries live in `experiments/`.
 
-## Validation and reproducibility
+`skills/daily-us-brief/SKILL.md` defines the evidence-based daily review. The optional
+official MCP SDK exposes read-only `market_status`, `latest_portfolio`,
+`model_experiments` and `latest_briefs`:
 
 ```bash
-.venv/bin/pytest -q
-.venv/bin/python scripts/evaluate_us.py --data /your/private/us_dow30.csv
+pip install '.[mcp]'
+python -m finopd_studio.mcp_server
 ```
 
-The evaluation script locks the six assets and selects a simple momentum threshold
-on **2023 only**, then evaluates **2025**. It uses adjusted prices, close-t signals
-executed at close t+1, 12.5 bps per unit turnover, and terminal liquidation. Metrics
-include CR, SR, MDD and annualized Calmar. Its output is a new engineering baseline,
-not a reconstruction of Table 1 and not evidence that this policy dominates others.
+No MCP tool can read private formulas, execute shell commands or submit orders.
+Client configuration is in `examples/mcp.json`.
 
-Tests cover time cutoffs, calendar holidays/early closes, deterministic decisions,
-private-source redaction, memory maturity, forecast cutoff invariance, execution
-costs, API authorization, concurrency and explicit model failures. See
-[release validation](docs/validation.md) for measured results and limitations.
+## Reproduce and inspect
 
-Bind to loopback by default. For remote access use an SSH tunnel; if deploying behind
-HTTPS, configure `FINOPD_API_TOKEN` and an authenticated reverse proxy. Never commit
-credentials, runtime reports, raw market data or model weights.
+```bash
+pytest -q
+python scripts/quant_validation.py --data /private/us_dow30.csv \
+  --private-factors /private/factors.jsonl
+python scripts/training/build_policy_data.py --help
+python scripts/training/train_policy.py --help
+python scripts/training/evaluate_policy.py --help
+```
 
-## Research
+Full method, experiment splits, measured outcomes and limitations are in
+[the engineering record](docs/engineering_v03.md). Public users can reproduce the
+basic calculations. Reproducing private-factor results requires the corresponding
+private bank and price snapshot. All experiment launch commands are tracked in
+`todo_exp.sh`; completed runs are commented only after checking their artifacts.
 
-**FinOPD: On-Policy Distillation for Self-Evolving Financial Multi-Agent Systems**
-— Weilin Ruan, Yiyao Peng, Ziyu Zhou, Songning Lai, Fan Liu, Yuxuan Liang, James Cheng.
-KDD 2027, AI for Sciences Track. DOI: https://doi.org/10.1145/3862868.3871630
+Bind to loopback by default. HTTPS deployments must authenticate the backend and
+keep tokens in server-side secrets. `scripts/build_site_worker.mjs` embeds the UI
+and D1 API; `scripts/site_engine_worker.py` claims jobs over authenticated outbound
+HTTPS. `scripts/workspace_services.py` supervises the CPU services within one process
+lifetime. Machine-reboot startup remains an operator deployment responsibility.
+The public repository contains no runtime credentials, market snapshots or weights.
 
-The vendored rule-based components derive from FinOPD/FinVL (MIT). The model base
-and adapter retain their respective licenses. See `LICENSE` and `CITATION.cff`.
+Component licenses remain in `LICENSE`; historical source provenance remains in
+`CITATION.cff`. The prior research implementation is preserved on `kdd`.

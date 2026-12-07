@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-07",
+  "engine": "quant-engine-0.3.2",
+  "local_tests_passed": 37,
+  "isaac_tests_passed": 37,
+  "session": "2026-12-04",
+  "source": "matching cached adjusted OHLCV; fresh Yahoo retrieval on Isaac was rate limited",
+  "max_target_weight_abs_difference": 2.270230184397981e-11,
+  "net_return_abs_difference": 1.7486012637846216e-13,
+  "isaac_calculation_seconds": 1.918,
+  "policy_model_scored": true,
+  "adapter_sha256": "4efe593db787ecb1d52519b3289b0e6716c6ca2619fd165ef3064fd1b2b67b4f",
+  "server_independent_daily_verified": false,
+  "network_blockers": [
+    "Yahoo fresh-data request: rate limit",
+    "Hosted Site request: HTTP 403"
+  ],
+  "hosted_parameter_change_verified": true,
+  "private_formulas_published": false
+}

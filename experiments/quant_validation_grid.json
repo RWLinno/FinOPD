@@ -1,0 +1,130 @@
+[
+  {
+    "cutoff": "2023-12-29",
+    "pooling": "individual",
+    "factors": "public",
+    "metrics": {
+      "total_return": -0.04450087753514298,
+      "annual_return": -0.08702142696888815,
+      "sharpe": -1.1719093382606331,
+      "max_drawdown": 0.06832646949312626,
+      "annual_vol": 0.07526842296522693,
+      "observations": 126,
+      "start": "2023-07-03",
+      "end": "2023-12-29"
+    },
+    "solver_failures": 0
+  },
+  {
+    "cutoff": "2023-12-29",
+    "pooling": "individual",
+    "factors": "private",
+    "metrics": {
+      "total_return": 0.003209629889584731,
+      "annual_return": 0.006429561503197512,
+      "sharpe": 0.1360362689537594,
+      "max_drawdown": 0.05039469325297474,
+      "annual_vol": 0.06044314509088846,
+      "observations": 126,
+      "start": "2023-07-03",
+      "end": "2023-12-29"
+    },
+    "solver_failures": 0
+  },
+  {
+    "cutoff": "2023-12-29",
+    "pooling": "pooled",
+    "factors": "public",
+    "metrics": {
+      "total_return": -0.03073676467807851,
+      "annual_return": -0.06052878065328149,
+      "sharpe": -1.8612355533838012,
+      "max_drawdown": 0.03553072630480336,
+      "annual_vol": 0.033246954892717125,
+      "observations": 126,
+      "start": "2023-07-03",
+      "end": "2023-12-29"
+    },
+    "solver_failures": 0
+  },
+  {
+    "cutoff": "2023-12-29",
+    "pooling": "pooled",
+    "factors": "private",
+    "metrics": {
+      "total_return": 0.001680831624128576,
+      "annual_return": 0.003364488443205804,
+      "sharpe": 0.08584393913964614,
+      "max_drawdown": 0.04841975253104669,
+      "annual_vol": 0.05981558265271624,
+      "observations": 126,
+      "start": "2023-07-03",
+      "end": "2023-12-29"
+    },
+    "solver_failures": 0
+  },
+  {
+    "cutoff": "2024-12-31",
+    "pooling": "individual",
+    "factors": "public",
+    "metrics": {
+      "total_return": 0.0010634924566459425,
+      "annual_return": 0.002128115929497243,
+      "sharpe": 0.07943740475118638,
+      "max_drawdown": 0.07475695894170342,
+      "annual_vol": 0.12575551956665862,
+      "observations": 126,
+      "start": "2024-07-03",
+      "end": "2024-12-31"
+    },
+    "solver_failures": 0
+  },
+  {
+    "cutoff": "2024-12-31",
+    "pooling": "individual",
+    "factors": "private",
+    "metrics": {
+      "total_return": 0.035099416087002844,
+      "annual_return": 0.07143080118365419,
+      "sharpe": 0.6209294221298118,
+      "max_drawdown": 0.0799150053903962,
+      "annual_vol": 0.12330372424461482,
+      "observations": 126,
+      "start": "2024-07-03",
+      "end": "2024-12-31"
+    },
+    "solver_failures": 0
+  },
+  {
+    "cutoff": "2024-12-31",
+    "pooling": "pooled",
+    "factors": "public",
+    "metrics": {
+      "total_return": -0.02917628147086615,
+      "annual_return": -0.057501307541265145,
+      "sharpe": -0.47204367326239466,
+      "max_drawdown": 0.06416995788034074,
+      "annual_vol": 0.11219988340648876,
+      "observations": 126,
+      "start": "2024-07-03",
+      "end": "2024-12-31"
+    },
+    "solver_failures": 0
+  },
+  {
+    "cutoff": "2024-12-31",
+    "pooling": "pooled",
+    "factors": "private",
+    "metrics": {
+      "total_return": 0.04635812246854609,
+      "annual_return": 0.0948653204559009,
+      "sharpe": 0.7994076221796635,
+      "max_drawdown": 0.06289734547254311,
+      "annual_vol": 0.12274078406202424,
+      "observations": 126,
+      "start": "2024-07-03",
+      "end": "2024-12-31"
+    },
+    "solver_failures": 0
+  }
+]

@@ -3,5 +3,5 @@
 Research prototype. Not investment advice. No order execution, no online training.
 """
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 API_VERSION = "v1"

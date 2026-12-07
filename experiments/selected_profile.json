@@ -1,0 +1,15 @@
+{
+  "public_pooling": "individual",
+  "public_validation_scores": {
+    "individual": -0.5462359667547234,
+    "pooled": -1.1666396133230978
+  },
+  "private_pooling": "pooled",
+  "private_validation_scores": {
+    "individual": 0.37848284554178563,
+    "pooled": 0.44262578065965485
+  },
+  "factor_hash": "8fa46995c218ada6c8e329a739ade29c710a7d01f769c485a9f46c3baf0d0266",
+  "criterion": "mean Sharpe across two noncontiguous 126-session validation windows ending 2023-12-29 and 2024-12-31",
+  "test_used": false
+}

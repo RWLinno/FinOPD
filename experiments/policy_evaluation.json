@@ -1,0 +1,86 @@
+{
+  "protocol": "single-example inference matching deployment; selected checkpoint fixed before final test",
+  "verification": {
+    "mode": "adapter",
+    "seconds": 1031.0501263141632,
+    "batch_size": 1,
+    "adapter_sha256": "4efe593db787ecb1d52519b3289b0e6716c6ca2619fd165ef3064fd1b2b67b4f",
+    "reload_max_probability_error": 0.0,
+    "reload_samples": 100,
+    "reload_passed": true,
+    "finite": true,
+    "nonzero_lora_B": 72,
+    "lora_B_tensors": 72
+  },
+  "base_verification": {
+    "mode": "base",
+    "seconds": 887.6857993602753,
+    "batch_size": 1
+  },
+  "validation": {
+    "base": {
+      "episodes": 2075,
+      "mean_utility": -0.004051359278130722,
+      "mean_net_episode_return": 0.0008339892224460009,
+      "mean_exposure": 0.5784844804061464,
+      "action_accuracy": 0.18650602409638553,
+      "brier": 0.8067527871707486
+    },
+    "adapter": {
+      "episodes": 2075,
+      "mean_utility": -0.0032117938631791164,
+      "mean_net_episode_return": 0.0006095789781219763,
+      "mean_exposure": 0.44720308155539523,
+      "action_accuracy": 0.5590361445783133,
+      "brier": 0.6027839266552821
+    },
+    "utility_difference": 0.0008395654149516055,
+    "date_block_bootstrap_95": [
+      0.0003938780684240506,
+      0.0012724704946922402
+    ],
+    "bootstrap_block_observation_dates": 4,
+    "static_actions": {
+      "cash": 0.0,
+      "half": -0.002986977431459104,
+      "full": -0.007800274899465828
+    },
+    "test_used_for_selection": false
+  },
+  "test": {
+    "base": {
+      "episodes": 1425,
+      "mean_utility": -0.006185452145032147,
+      "mean_net_episode_return": -3.695152657569124e-05,
+      "mean_exposure": 0.5655881224964794,
+      "action_accuracy": 0.21894736842105264,
+      "brier": 0.7947568914895069
+    },
+    "adapter": {
+      "episodes": 1425,
+      "mean_utility": -0.0050305615367479874,
+      "mean_net_episode_return": -5.7955762024846594e-05,
+      "mean_exposure": 0.4447199907637479,
+      "action_accuracy": 0.5445614035087719,
+      "brier": 0.6068893006193417
+    },
+    "utility_difference": 0.001154890608284159,
+    "date_block_bootstrap_95": [
+      0.0004973397798851984,
+      0.001925394624144733
+    ],
+    "bootstrap_block_observation_dates": 4,
+    "static_actions": {
+      "cash": 0.0,
+      "half": -0.004703576184703513,
+      "full": -0.012037435661489316
+    },
+    "test_used_for_selection": false
+  },
+  "deployment_gate": {
+    "enabled": false,
+    "criterion": "validation block-bootstrap lower bound above base and mean utility above all static exposure baselines",
+    "test_used": false,
+    "portfolio_integration_enabled": false
+  }
+}

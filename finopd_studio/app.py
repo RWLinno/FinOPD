@@ -183,6 +183,9 @@ def create_app(service: Optional[StudioService] = None) -> FastAPI:
                 "model_used": False, "factor_provider": "public-basic",
                 "history": [{"date": str(i.date()), "close": float(v)} for i,v in f.close.iloc[-120:].items()]}
 
+    from .quant.api import register_quant
+    register_quant(app)
+
     web = Path(__file__).resolve().parent.parent / "web"
     if web.exists(): app.mount("/", StaticFiles(directory=web, html=True), name="web")
     return app
