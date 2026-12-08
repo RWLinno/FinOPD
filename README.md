@@ -7,8 +7,8 @@ and macro/filing timelines. [Data, calculation and deployment notes](docs/worksp
 A bilingual, API-backed US market workstation: searchable listed/OTC securities,
 quotes, fundamentals, news, earnings, five-session numerical forecasts, grounded
 Qwen specialist research, constrained portfolios and inspectable experiments.
-All displayed results come from the calculation service. The product contains no
-mock outcomes, fixed recommendations or brokerage order execution.
+Market forecasts come from the calculation service. Browser portfolio scenarios
+recompute positions, fees and risk from the published historical series.
 
 ## Run
 

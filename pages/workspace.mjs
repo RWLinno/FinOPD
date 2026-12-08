@@ -179,7 +179,7 @@ function go(view){if(state.view===view)render();else location.hash=view}
 function exportFile(name,content,type='application/json'){
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast(t('已导出','Exported'));
 }
-function csv(rows){return rows.map(row=>row.map(v=>{let str=String(v??'');if(/^[=+@\-]/.test(str)&&!/^[-+]?\d/.test(str))str="'"+str;return '"'+str.replaceAll('"','""')+'"'}).join(',')).join('\r\n')}
+function csv(rows){return rows.map(row=>row.map(v=>{let str=String(v??'');if(typeof v==='string'&&/^[=+@\-\t\r]/.test(str))str="'"+str;return '"'+str.replaceAll('"','""')+'"'}).join(',')).join('\r\n')}
 function brief(){
   const now=data.generated_at.slice(0,10);return `# FinOPD ${t('美股简报','US market brief')} — ${now}\n\n${state.watch.map(sym=>{const s=stockMap.get(sym)||universe.find(x=>x.symbol===sym);return s?`- **${sym}**: ${price(s.quote?.price)}, ${t('5 日预测','5-session forecast')} ${pct(s.forecast?.expected_return)} (${s.forecast?.session||'directory'})`:''}).join('\n')}\n\n## ${t('宏观','Macro')}\n\n${context.macro.map(s=>`- ${s.name}: ${s.value} ${s.unit} (${s.date}) — ${s.url}`).join('\n')}\n\n## ${t('策略记录','Strategy record')}\n\n${data.runs.map(r=>`- ${r.name}, ${r.metrics.start}–${r.metrics.end}: ${pct(r.metrics.total_return)}; benchmark ${pct(r.benchmark_metrics.total_return)}; max drawdown ${pct(r.metrics.max_drawdown,2,false)}; ${r.split}`).join('\n')}\n\n${t('预测和历史评估各自保留观测日期；费用与方法见工作台。','Forecasts and historical evaluations retain their observation dates; fees and methods are available in the workspace.')}\n`;
 }
