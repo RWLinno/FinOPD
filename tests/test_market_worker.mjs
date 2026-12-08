@@ -17,6 +17,12 @@ assert.equal((await (await api('/v1/market/universe?q=app')).json()).total,1);
 assert.equal((await (await api('/v1/market/universe?q=%25')).json()).total,0);
 assert.equal((await (await api('/v1/market/universe?kind=etf')).json()).total,1);
 assert.equal((await (await api('/v1/market/stock/AAPL')).json()).quote.price,123);
+const publication=await (await api('/v1/market/publication/0')).json();
+assert.equal(publication.total,2);assert.equal(publication.items.length,2);
+assert.equal((await (await api('/v1/market/publication/1')).json()).items.length,0);
+assert.equal((await api('/v1/market/publication/0',{})).status,405);
+const projection=vm.runInContext("publicationSymbol({symbol:'TEST',api_key:'private',forecast:{expected_return:.1,drivers:[{expr:'private'}]},research:{prompt:'private'}})",context);
+assert.equal(JSON.stringify(projection).includes('private'),false);
 r=await api('/v1/market/jobs',{action:'research',symbol:'AAPL'});assert.equal(r.status,202);const job=await r.json();
 r=await api('/_engine/market/sync',{status,changes:[],after:3,jobs:[]},true);assert.equal((await r.json()).jobs[0].id,job.id);
 r=await api('/v1/market/jobs/'+job.id+'/cancel',{});assert.equal((await r.json()).status,'cancelled');
@@ -26,4 +32,4 @@ assert.equal((await api('/v1/market/jobs',{action:'research',symbol:'../../etc'}
 await api('/v1/market/watchlist',{symbols:['AAPL','SPY']});assert.equal((await (await api('/v1/market/watchlist')).json()).symbols.length,2);
 const rpc=await context.mcp(new Request(base+'/mcp',{method:'POST',body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name:'read_stock_evidence',arguments:{symbol:'AAPL'}}})}),env);const content=(await rpc.json()).result.content[0].text;assert.equal(JSON.parse(content).quote.price,123);
 const crossOrigin=await context.market(new Request(base+'/v1/market/jobs',{method:'POST',headers:{'Content-Type':'application/json',Origin:'https://another-origin.test'},body:JSON.stringify({action:'research',symbol:'AAPL'})}),env);assert.equal(crossOrigin.status,403);
-console.log(JSON.stringify({checks:14,result:'passed',covers:['D1 migrations','search escaping','provider-secret auth','quote routing','durable jobs','cancellation race','watchlist','MCP evidence']}));
+console.log(JSON.stringify({checks:19,result:'passed',covers:['D1 migrations','search escaping','provider-secret auth','quote routing','durable jobs','cancellation race','watchlist','MCP evidence','bounded publication projection']}));

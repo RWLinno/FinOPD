@@ -1,5 +1,9 @@
 # FinOPD · Quantitative decision workspace
 
+**[Open the workspace](https://rwlinno.github.io/FinOPD/)** — market charts,
+full-universe screening, portfolio scenarios, agent research, factor evaluation
+and macro/filing timelines. [Data, calculation and deployment notes](docs/workspace_v05.md).
+
 A bilingual, API-backed US market workstation: searchable listed/OTC securities,
 quotes, fundamentals, news, earnings, five-session numerical forecasts, grounded
 Qwen specialist research, constrained portfolios and inspectable experiments.

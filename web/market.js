@@ -447,4 +447,6 @@
     } finally {state.tickBusy=false;}
   }
   bind();translate();const initial=location.hash.slice(1);if(['market','watchlist','jobs'].includes(initial))showView(initial);refreshAll();setInterval(tick,10000);
+  const linkedSymbol=new URLSearchParams(location.search).get('symbol');
+  if(linkedSymbol&&/^[A-Z0-9][A-Z0-9.\-^/$]{0,24}$/i.test(linkedSymbol))openSecurity(linkedSymbol.toUpperCase());
 })();

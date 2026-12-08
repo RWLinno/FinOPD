@@ -1,0 +1,43 @@
+name: FinOPD workspace
+on:
+  push:
+    branches: [main]
+    paths: ['pages/**', 'scripts/*public*.py', '.github/workflows/pages.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '30 22 * * 1-5'
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: finopd-pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Refresh SEC and FRED context
+        run: python scripts/refresh_public_context.py
+      - name: Refresh numerical market projection
+        env:
+          FINOPD_SITE_TOKEN: ${{ secrets.FINOPD_SITE_TOKEN }}
+        run: python scripts/refresh_public_market.py
+      - name: Verify browser calculations
+        run: node tests/test_workspace_math.mjs
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: pages
+      - name: Publish workspace
+        id: deployment
+        uses: actions/deploy-pages@v4

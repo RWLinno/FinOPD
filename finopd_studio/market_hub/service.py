@@ -101,6 +101,15 @@ class MarketService:
             if reference.get('technicals'):
                 detail['market_context'].append({'symbol':benchmark,'quote':reference.get('quote'),'technicals':reference['technicals'],'forecast':reference.get('forecast'),'session':reference.get('forecast',{}).get('session')})
         if detail['market_context']:evidence('B1','Cached benchmark calculations','broad_market_and_growth_benchmarks',str(session),'/v1/market/stock/SPY')
+        context_path=Path(os.environ.get('FINOPD_PUBLIC_CONTEXT','pages/data/context.json'))
+        if context_path.is_file():
+            try:
+                context=json.loads(context_path.read_text())
+                detail['macro_context']=[{k:r[k] for k in ['id','name','unit','value','date','source','url'] if k in r} for r in context.get('macro',[])]
+                detail['filings']=[r for r in context.get('filings',[]) if r.get('symbol')==symbol][:5]
+                if detail['macro_context']:evidence('G1','FRED','dated_macro_observations',context.get('generated_at',''),'https://fred.stlouisfed.org/')
+                if detail['filings']:evidence('S1','SEC EDGAR','filing_metadata',context.get('generated_at',''),'https://www.sec.gov/edgar/search/')
+            except (OSError,ValueError,TypeError):pass
         latest=self.store.detail(symbol) or {}
         if latest.get('research'):detail['research']=latest['research']
         detail['updated_at']=stamp();detail=finite_json(detail);self.store.put_detail(symbol,detail)

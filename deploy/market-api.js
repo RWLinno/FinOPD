@@ -3,6 +3,8 @@ const marketJson=(v,s=200)=>Response.json(v,{status:s,headers:{'Cache-Control':'
 const marketJob=r=>r?{...JSON.parse(r.payload),id:r.id,status:r.status}:null;
 const marketExchange={NASDAQ:'XNAS',NYSE:'XNYS',AMEX:'XASE',ARCA:'ARCX',CBOE:'BATS',OTC:'OOTC'};
 const marketSymbol=s=>typeof s==='string'&&/^[A-Z0-9][A-Z0-9.\-^/$]{0,24}$/.test(s);
+const publicationPick=(value,keys)=>Object.fromEntries(keys.filter(k=>value?.[k]!==undefined).map(k=>[k,value[k]]));
+function publicationSymbol(value){return {...publicationPick(value,['symbol','name','exchange','kind','sector','status','market_cap']),quote:publicationPick(value.quote,['price','change_pct','as_of']),forecast:publicationPick(value.forecast,['expected_return','low_return','high_return','session','model','quality','rank_ic'])};}
 async function marketState(env,key){const r=await env.DB.prepare('SELECT payload,updated_ms FROM engine_state WHERE key=?').bind(key).first();return r?{value:JSON.parse(r.payload),updated:r.updated_ms}:null;}
 async function handleMarket(request,env){
  const u=new URL(request.url),p=u.pathname,internal=p==='/_engine/market/sync';
@@ -35,6 +37,16 @@ async function handleMarket(request,env){
   const jobs=await env.DB.prepare("SELECT id,status,request FROM market_jobs WHERE status IN ('queued','running','cancelled') ORDER BY created_ms DESC LIMIT 50").all();
   const watchlist=await marketState(env,'market_watchlist');
   return marketJson({ok:true,cursor:seq,jobs:jobs.results.map(j=>({id:j.id,status:j.status,request:JSON.parse(j.request)})),watchlist:watchlist?.value,watchlist_updated:watchlist?.updated});
+ }
+ // A bounded projection for the private Site's unattended publisher. Path
+ // pagination avoids query-dependent bot filtering at the hosting edge.
+ // Site authentication still applies, and only GET is accepted here.
+ const publicationPage=p.match(/^\/v1\/market\/publication\/(\d{1,3})$/);
+ if(publicationPage&&request.method!=='GET')return marketJson({error:'Method not allowed'},405);
+ if(publicationPage&&request.method==='GET'){
+  const offset=Number(publicationPage[1])*1000;
+  const [count,rows]=await env.DB.batch([env.DB.prepare("SELECT count(*) total FROM market_entities WHERE kind='symbol'"),env.DB.prepare("SELECT payload FROM market_entities WHERE kind='symbol' ORDER BY symbol LIMIT 1000 OFFSET ?").bind(offset)]);
+  return marketJson({total:count.results[0].total,items:rows.results.map(r=>publicationSymbol(JSON.parse(r.payload)))});
  }
  if(p==='/v1/market/status'&&request.method==='GET'){
   const row=await marketState(env,'market_snapshot');const watch=await marketState(env,'market_watchlist');
